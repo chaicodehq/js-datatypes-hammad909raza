@@ -32,5 +32,10 @@ export function maskAadhaar(aadhaarNumber) {
   if (typeof aadhaarNumber !== "string") return "INVALID";
   if (aadhaarNumber.length !== 12) return "INVALID";
   const nonDigits = /\D/;
-  if (nonDigits === true) return "INVALID";
+  if (nonDigits.test(aadhaarNumber) === true) return "INVALID";
+  const maskerPart3 = aadhaarNumber.slice(8 , 12)
+  const maskerPartRepeat1 = 'X'.repeat(4);
+  const maskerPartRepeat2 = 'X'.repeat(4);
+  const finalMasker = `${maskerPartRepeat1}-${maskerPartRepeat2}-${maskerPart3}`;
+  return finalMasker;
 }

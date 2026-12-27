@@ -31,4 +31,17 @@
  */
 export function fixBollywoodTitle(title) {
   // Your code here
+  if (typeof title !== "string" || title.trim() === "") return "";
+  const removeSpaces = title.trim().split(/\s+/).join(" ");
+  const titleArray = removeSpaces.split(" ");
+  const smallWords = ["ka", "ki", "ke", "se", "aur", "ya", "the", "of", "in", "a", "an"]
+  const CorrectWords = titleArray.map((word , index ) => {
+    if (index === 0) { return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    } else if (smallWords.includes(word.toLowerCase())) {
+      return word.toLowerCase();
+    } else {
+       return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    }
+  });
+  return CorrectWords.join(" ");
 }

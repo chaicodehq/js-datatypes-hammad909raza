@@ -40,4 +40,47 @@
  */
 export function parseWhatsAppMessage(message) {
   // Your code here
+  if (typeof message !== "string") return null;
+  if (!message.includes(" - ") || !message.includes(": ")) return null;
+  const dateIndex = message.indexOf(", ");
+  const extractDate = message.slice(0 , dateIndex);
+  const timeIndex = message.indexOf(" - " , dateIndex)
+  const extractTime = message.slice(dateIndex + 2 , timeIndex);
+  const senderIndex = message.indexOf(": " , timeIndex)
+  const extractSender = message.slice(timeIndex + 3 , senderIndex);
+  const extractMessage = message.slice(senderIndex + 2);
+  const wordCountArray = extractMessage.split(" ");
+  const wordCount = wordCountArray.length;
+  let sentiment;
+  if (
+    (extractMessage.includes("😂") ||
+      extractMessage.includes(":)") ||
+      extractMessage.toLowerCase().includes("haha")) &&
+    (extractMessage.includes("❤") ||
+      extractMessage.includes("love") ||
+      extractMessage.includes("pyaar"))
+  ) {
+    sentiment = "funny";
+  } else if (
+    extractMessage.includes("😂") ||
+    extractMessage.includes(":)") ||
+    extractMessage.toLowerCase().includes("haha")
+  ) {
+    sentiment = "funny";
+  } else if (
+    extractMessage.includes("❤") ||
+    extractMessage.includes("love") ||
+    extractMessage.includes("pyaar")
+  ) {
+    sentiment = "love";
+  } else {
+    sentiment = "neutral";
+  }
+  return {"date": `${extractDate}`,
+          "time": `${extractTime}`, 
+          "sender": `${extractSender}`, 
+          "text": `${extractMessage}`, 
+          "wordCount": wordCount, 
+          "sentiment": `${sentiment}`
+        };
 }

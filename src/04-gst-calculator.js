@@ -40,4 +40,27 @@
  */
 export function calculateGST(amount, category) {
   // Your code here
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+  if (typeof category !== "string") return null;
+  let gstRate;
+  if (category.toLowerCase() === "essential") {
+    gstRate = 0;
+  } else if (category.toLowerCase() === "food") {
+    gstRate = 5
+  } else if (category.toLowerCase() === "standard") {
+    gstRate = 12;
+  } else if (category.toLowerCase() === "electronics") {
+    gstRate = 18;
+  } else if (category.toLowerCase() === "luxury") {
+    gstRate = 28;
+  } else {
+    return null;
+  }
+  let gstAmount = parseFloat((amount * gstRate / 100).toFixed(2));
+  let totalAmount = parseFloat((amount + gstAmount).toFixed(2));
+  return {"baseAmount": amount, 
+    gstRate, 
+    gstAmount,
+    totalAmount
+  }
 }

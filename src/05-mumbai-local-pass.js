@@ -43,4 +43,15 @@
  */
 export function generateLocalPass(passenger) {
   // Your code here
+  if (typeof passenger !== "object" || passenger === null) return "INVALID PASS";
+  if ((!(Object.hasOwn(passenger , "name"))) || (!(Object.hasOwn(passenger , "from"))) || (!(Object.hasOwn(passenger , "to"))) || (!(Object.hasOwn(passenger , "classType"))) ) return "INVALID PASS"; 
+  const objectValues = Object.values(passenger);
+  const typeValidation = objectValues.every((value) => typeof value === "string");
+  if (typeValidation === false) return "INVALID PASS";
+  if (passenger.classType.toLowerCase() !== "first" && passenger.classType.toLowerCase() !== "second") return "INVALID PASS";
+  if (passenger.name.trim() === "" || passenger.from.trim() === "" || passenger.to.trim() === "" || passenger.classType.trim() === "") return "INVALID PASS"; 
+ 
+  let passID = passenger.classType.charAt(0).toUpperCase() + passenger.from.slice(0 , 3).toUpperCase() + passenger.to.slice(0 , 3).toUpperCase();
+  const finalPass = `MUMBAI LOCAL PASS\n---\nName: ${passenger.name.toUpperCase()}\nFrom: ${passenger.from.charAt(0).toUpperCase() + passenger.from.slice(1).toLowerCase()}\nTo: ${passenger.to.charAt(0).toUpperCase() + passenger.to.slice(1).toLowerCase()}\nClass: ${passenger.classType.toUpperCase()}\nPass ID: ${passID}`;
+  return finalPass;
 }

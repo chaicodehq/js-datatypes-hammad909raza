@@ -42,4 +42,50 @@
  */
 export function generateReportCard(student) {
   // Your code here
+  if (typeof student !== "object" || student === null || Array.isArray(student)) return null;
+  if (typeof student.name !== "string" || student.name === "") return null;
+  if (typeof student.marks !== "object" ||  student.marks === null || Array.isArray(student.marks) || Object.keys(student.marks).length === 0) return null;
+  if ((Object.values(student.marks).some((mark) => !Number.isFinite(mark) || mark < 0  || mark > 100  )) === true ) return null;
+  const totalMarksArray = Object.values(student.marks);
+  const totalMarks = totalMarksArray.reduce((acc , curr) => acc + curr , 0);
+  const marksPercentage = (totalMarks / (totalMarksArray.length * 100)) * 100;
+  const fixedPercentage = parseFloat(marksPercentage.toFixed(2));
+  let grade = "";
+  if(fixedPercentage >= 90) {
+    grade = "A+"; 
+  } else if(fixedPercentage >= 80) {
+    grade = "A";
+  } else if(fixedPercentage >= 70) {
+    grade = "B";
+  } else if(fixedPercentage >= 60) {
+    grade = "C";
+  } else if(fixedPercentage >= 40) {
+    grade = "D";
+  } else {
+    grade = "F";
+  }
+  const subjects = Object.entries(student.marks);
+  const subjectMarks = subjects.map((subject) => subject[1]);
+  const highestMarks = Math.max(...subjectMarks);
+  const lowestMarks = Math.min(...subjectMarks);
+  const highestMarksSubject = subjects.find((subject) => subject[1] === highestMarks);
+  const lowestMarksSubject = subjects.find((subject) => subject[1] === lowestMarks);
+  const highestSubject = highestMarksSubject[0];
+  const lowestSubject = lowestMarksSubject[0];
+  const passedSubjectsArray = subjects.filter((subject) => subject[1] >= 40 );
+  const passedSubjects = passedSubjectsArray.map((subject) => subject[0])
+  const failedSubjectsArray = subjects.filter((subject) => subject[1] < 40);
+  const failedSubjects = failedSubjectsArray.map((subject) => subject[0]);
+  const subjectsCount = Object.keys(student.marks).length;
+  const finalReport = {"name": `${student.name}`, 
+                      "totalMarks": totalMarks, 
+                      "percentage": fixedPercentage, 
+                      "grade": `${grade}`, 
+                      "highestSubject": `${highestSubject}`, 
+                      "lowestSubject": `${lowestSubject}`, 
+                      "passedSubjects": passedSubjects, 
+                      "failedSubjects": failedSubjects, 
+                      "subjectCount": subjectsCount,
+                    };
+  return finalReport;
 }

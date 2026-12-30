@@ -45,4 +45,26 @@
  */
 export function iplAuctionSummary(team, players) {
   // Your code here
+  if (typeof team !== "object" || team === null || Array.isArray(team) || !Number.isFinite(team.purse) || team.purse < 0) return null;
+  if (!Array.isArray(players) || players.length === 0) return null;
+  if (!(Object.hasOwn(team , "purse"))) return null;
+  const totalSpent = players.map((player) => player.price).reduce((acc , curr) => acc + curr , 0);
+  const prices = players.map((player) => player.price);
+  const roles = players.map((player) => player.role);
+  const highestPrice = Math.max(...prices);
+  const lowestPrice = Math.min(...prices)
+  return {
+    teamName : `${team.name}`,
+    totalSpent,
+    remaining : team.purse - totalSpent,
+    playerCount : players.length,
+    costliestPlayer : players.find((player) => player.price === highestPrice),
+    cheapestPlayer : players.find((player) => player.price === lowestPrice),
+    averagePrice : Math.round(totalSpent / players.length),
+    byRole : roles.reduce((acc , curr) => {
+    acc[curr] = (acc[curr] || 0) + 1 
+    return acc
+  }, {}),
+    isOverBudget : totalSpent > team.purse ? true : false,
+  }
 }
